@@ -226,7 +226,8 @@ void sdlkbd_press(SDLKey key, SDLMod mod)
     ui_menu_entry_t *hotkey_action = NULL;
 #endif
     ui_action_map_t *map;
-
+    fprintf(stderr, "SDLKEY key=%d mod=%04x name=%s\n",
+        (int)key, (unsigned int)mod, SDL_GetKeyName(key));
 #ifdef SDL_DEBUG
     log_debug(LOG_DEFAULT, "%s: %i (%s),%04x", __func__, key, SDL_GetKeyName(SDL1x_to_SDL2x_Keys(key)), mod);
 #endif

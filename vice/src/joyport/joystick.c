@@ -595,6 +595,16 @@ int joystick_check_set(signed long key, int keysetnum, unsigned int joyport)
 {
     int column, value;
 
+    fprintf(stderr,
+            "JOYTEST key=%ld keyset=%d port=%u enabled=%d "
+            "N=%d S=%d W=%d E=%d FIRE=%d\n",
+            key, keysetnum, joyport, joykeys_enable,
+            joykeys[keysetnum][JOYSTICK_KEYSET_N],
+            joykeys[keysetnum][JOYSTICK_KEYSET_S],
+            joykeys[keysetnum][JOYSTICK_KEYSET_W],
+            joykeys[keysetnum][JOYSTICK_KEYSET_E],
+            joykeys[keysetnum][JOYSTICK_KEYSET_FIRE]);
+
     /* if joykeys are disabled then ignore key sets */
     if (!joykeys_enable) {
         return 0;
@@ -628,7 +638,9 @@ int joystick_check_set(signed long key, int keysetnum, unsigned int joyport)
                     value &= joypad_hmask[keysetnum];
                 }
             }
-
+	    fprintf(stderr,
+                "JOYSET port=%u column=%d value=%04x\n",
+                 joyport, column, value);
             joystick_set_value_absolute(joyport, (uint16_t)value);
 
             DBGSTATUS(keysetnum, value, joyport, key, 0);
@@ -663,7 +675,9 @@ int joystick_check_clr(signed long key, int keysetnum, unsigned int joyport)
                     value &= joypad_hmask[keysetnum];
                 }
             }
-
+            fprintf(stderr,
+                "JOYCLR port=%u column=%d value=%04x\n",
+                joyport, column, value);
             joystick_set_value_absolute(joyport, (uint16_t)value);
 
             DBG(("joystick_check_clr:"));
