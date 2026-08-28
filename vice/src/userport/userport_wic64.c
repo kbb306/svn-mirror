@@ -984,7 +984,7 @@ static void add_transfer(CURLM *cmulti, char *url)
     }
     curl_easy_setopt(eh, CURLOPT_USERAGENT, http_user_agent);
     curl_multi_add_handle(cmulti, eh);
-    curl_multi_poll(cm, NULL, 0, 1, NULL);
+    curl_multi_wait(cm, NULL, 0, 1, NULL);
 }
 
 static void update_prefs(uint8_t *buffer, size_t len)
@@ -1068,7 +1068,7 @@ static void http_get_alarm_handler(CLOCK offset, void *data)
     }
 
     if (still_alive) {
-        curl_multi_poll(cm, NULL, 0, 1, NULL);
+        curl_multi_wait(cm, NULL, 0, 1, NULL);
         /* http request not yet finished */
         alarm_unset(http_get_alarm);
         alarm_set(http_get_alarm, maincpu_clk + (312 * 65));
